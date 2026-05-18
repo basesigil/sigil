@@ -1,0 +1,190 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  background: #0b0908;
+  color: #f0e6d2;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% -20%, rgba(255, 94, 26, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 20% 110%, rgba(106, 138, 163, 0.08), transparent);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* Grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.16 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+/* Cinzel for everything display */
+.font-display {
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.04em;
+}
+
+/* Custom corner brackets — used to frame panels */
+.bracket-corners {
+  position: relative;
+}
+.bracket-corners::before,
+.bracket-corners::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #ff5e1a;
+}
+.bracket-corners::before {
+  top: -1px; left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.bracket-corners::after {
+  bottom: -1px; right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+/* Subtle scan-line effect */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Button base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.625rem 1.25rem;
+  font-family: "Cinzel", serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: 1px solid #2a2520;
+  background: transparent;
+  color: #f0e6d2;
+  transition: all 0.15s ease-out;
+  cursor: pointer;
+  position: relative;
+}
+.btn:hover:not(:disabled) {
+  border-color: #ff5e1a;
+  color: #ff8a3d;
+  box-shadow: inset 0 0 24px -8px #ff5e1a, 0 0 24px -12px #ff5e1a;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #ff5e1a 0%, #c43f0a 100%);
+  border-color: #ff8a3d;
+  color: #0b0908;
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ff8a3d 0%, #ff5e1a 100%);
+  color: #0b0908;
+  box-shadow: 0 0 32px -8px #ff5e1a;
+}
+
+/* Input base */
+.input {
+  width: 100%;
+  background: #0b0908;
+  border: 1px solid #2a2520;
+  padding: 0.625rem 0.875rem;
+  color: #f0e6d2;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875rem;
+  transition: border-color 0.15s;
+}
+.input:focus {
+  outline: none;
+  border-color: #ff5e1a;
+  box-shadow: inset 0 0 16px -8px #ff5e1a;
+}
+
+/* Panel — the core surface element */
+.panel {
+  background: linear-gradient(180deg, rgba(20, 17, 15, 0.9), rgba(11, 9, 8, 0.9));
+  border: 1px solid #2a2520;
+  position: relative;
+  backdrop-filter: blur(8px);
+}
+
+/* Stat readout — for character-sheet style numbers */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px dashed #2a2520;
+  font-size: 0.8125rem;
+}
+.stat-row:last-child {
+  border-bottom: none;
+}
+.stat-row .label {
+  color: #a89e8c;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+}
+.stat-row .value {
+  color: #f0e6d2;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* Glow text accent */
+.glow-ember {
+  color: #ff8a3d;
+  text-shadow: 0 0 12px rgba(255, 94, 26, 0.5);
+}
+
+/* Animated pulse for active rewards */
+@keyframes ember-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.ember-pulse {
+  animation: ember-pulse 2s ease-in-out infinite;
+}
+
+/* Stagger fade-in for page load */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  animation: rise-in 0.6s ease-out backwards;
+}
